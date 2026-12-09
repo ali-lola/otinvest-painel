@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OTinvest | Organize, economize e invista</title>
+  <title>OTinvest | Clareza para o seu dinheiro</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -12,99 +12,134 @@
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
 
-  <!-- Cabeçalho flutuante -->
-  <header class="absolute inset-x-0 top-0 z-30 px-4 pt-4 sm:px-8">
-    <nav class="nav-glass relative mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 py-3 sm:px-6">
+  <!-- Cabeçalho (fluxo normal da página, sem sobreposição) -->
+  <header class="bg-emerald-950 text-white">
+    <input type="checkbox" id="menu-toggle" class="peer sr-only" />
+
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-8">
       <a href="#" class="flex items-center gap-2">
         <span class="logo-mark flex h-9 w-9 items-center justify-center rounded-xl text-sm font-extrabold text-white">OT</span>
-        <span class="text-lg font-extrabold tracking-tight text-white">OTinvest</span>
+        <span class="text-lg font-extrabold tracking-tight">OTinvest</span>
       </a>
 
-      <ul class="hidden items-center gap-6 text-sm font-medium text-slate-200 lg:flex">
+      <ul class="hidden items-center gap-7 text-sm font-medium text-emerald-100 lg:flex">
         <li><a href="#produtos" class="transition hover:text-emerald-300">Produtos</a></li>
         <li><a href="#como-funciona" class="transition hover:text-emerald-300">Como funciona</a></li>
+        <li><a href="#perfil" class="transition hover:text-emerald-300">Perfil de investidor</a></li>
         <li><a href="#seguranca" class="transition hover:text-emerald-300">Segurança</a></li>
-        <li><a href="#" class="transition hover:text-emerald-300">Para empresas</a></li>
       </ul>
 
       <div class="flex items-center gap-2">
         <a href="#" class="hidden rounded-xl border border-emerald-400/40 px-4 py-2 text-sm font-semibold text-emerald-300 transition hover:bg-emerald-400/10 sm:inline-flex">Acesse sua conta</a>
         <a href="#" class="btn-primary hidden rounded-xl px-4 py-2 text-sm font-bold sm:inline-flex">Abra sua conta</a>
 
-        <!-- Menu mobile (sem JavaScript) -->
-        <details class="group lg:hidden">
-          <summary aria-label="Abrir menu" class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-xl bg-white/10 text-xl text-white [&::-webkit-details-marker]:hidden">☰</summary>
-          <div class="absolute left-4 right-4 top-full mt-3 space-y-1 rounded-2xl border border-white/10 bg-emerald-950/95 p-4 shadow-2xl backdrop-blur sm:left-auto sm:w-72">
-            <a href="#produtos" class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-100 hover:bg-white/10">Produtos</a>
-            <a href="#como-funciona" class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-100 hover:bg-white/10">Como funciona</a>
-            <a href="#seguranca" class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-100 hover:bg-white/10">Segurança</a>
-            <a href="#" class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-100 hover:bg-white/10">Para empresas</a>
-            <div class="grid gap-2 pt-3">
-              <a href="#" class="rounded-xl border border-emerald-400/40 px-4 py-2 text-center text-sm font-semibold text-emerald-300">Acesse sua conta</a>
-              <a href="#" class="btn-primary rounded-xl px-4 py-2 text-center text-sm font-bold">Abra sua conta</a>
-            </div>
-          </div>
-        </details>
+        <label for="menu-toggle" class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl bg-white/10 text-lg text-white lg:hidden" aria-label="Abrir menu">☰</label>
       </div>
-    </nav>
+    </div>
+
+    <!-- Menu mobile (abre pelo rótulo ☰, sem JavaScript) -->
+    <div class="hidden border-t border-white/10 px-4 pb-5 pt-3 peer-checked:block lg:hidden">
+      <div class="flex flex-col gap-1">
+        <a href="#produtos" class="rounded-lg px-3 py-2.5 text-sm font-medium text-emerald-50 hover:bg-white/10">Produtos</a>
+        <a href="#como-funciona" class="rounded-lg px-3 py-2.5 text-sm font-medium text-emerald-50 hover:bg-white/10">Como funciona</a>
+        <a href="#perfil" class="rounded-lg px-3 py-2.5 text-sm font-medium text-emerald-50 hover:bg-white/10">Perfil de investidor</a>
+        <a href="#seguranca" class="rounded-lg px-3 py-2.5 text-sm font-medium text-emerald-50 hover:bg-white/10">Segurança</a>
+      </div>
+      <div class="mt-4 grid gap-2 sm:hidden">
+        <a href="#" class="rounded-xl border border-emerald-400/40 px-4 py-3 text-center text-sm font-semibold text-emerald-300">Acesse sua conta</a>
+        <a href="#" class="btn-primary rounded-xl px-4 py-3 text-center text-sm font-bold">Abra sua conta</a>
+      </div>
+    </div>
   </header>
 
   <main>
     <!-- Hero -->
-    <section class="hero-bg relative overflow-hidden px-4 pb-20 pt-32 sm:px-8 sm:pt-40 lg:pb-28">
+    <section class="hero-bg px-4 py-16 text-white sm:px-8 lg:py-24">
       <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
 
         <div>
-          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-300">Para quem quer sair do vermelho</p>
-          <h1 class="mt-4 text-4xl font-light leading-tight text-white sm:text-5xl lg:text-6xl">
-            Organize seu dinheiro e <span class="font-extrabold text-emerald-400">faça ele render</span>.
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-300">Clareza para o seu dinheiro</p>
+          <h1 class="mt-4 text-4xl font-light leading-tight sm:text-5xl lg:text-6xl">
+            Mais equilíbrio hoje. <span class="font-extrabold text-emerald-400">Mais possibilidades</span> amanhã.
           </h1>
-          <p class="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            Entenda para onde vai cada real, receba sugestões para economizar e descubra quanto você pode investir sem sair do seu perfil.
+          <p class="mt-6 max-w-xl text-base leading-relaxed text-emerald-50/80 sm:text-lg">
+            Transforme sua rotina financeira em um plano que faz sentido para você. Entenda para onde vai cada real e descubra quanto pode investir sem sair do seu perfil.
           </p>
 
           <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#" class="btn-primary inline-flex items-center justify-center rounded-xl px-7 py-3.5 text-base font-bold">Abra sua conta grátis</a>
-            <a href="#produtos" class="btn-ghost inline-flex items-center justify-center rounded-xl px-7 py-3.5 text-base font-semibold text-white">Saiba mais</a>
+            <a href="#" class="btn-primary inline-flex items-center justify-center rounded-xl px-7 py-3.5 text-base font-bold">Crie sua conta grátis</a>
+            <a href="#como-funciona" class="btn-ghost inline-flex items-center justify-center rounded-xl px-7 py-3.5 text-base font-semibold text-white">Saiba mais</a>
           </div>
 
-          <p class="mt-8 max-w-xl text-[11px] leading-relaxed text-slate-400">
+          <p class="mt-8 max-w-xl text-[11px] leading-relaxed text-emerald-100/60">
             *Projeto acadêmico ilustrativo. Valores e rentabilidades são apenas exemplos. Rentabilidade passada não garante resultados futuros. Consulte o regulamento de cada produto antes de investir.
           </p>
         </div>
 
-        <!-- Cartão ilustrativo -->
-        <div class="relative mx-auto w-full max-w-md">
-          <div class="float-card glass-card rounded-3xl p-6 text-white shadow-2xl">
-            <div class="flex items-center justify-between">
-              <p class="text-xs font-semibold uppercase tracking-widest text-emerald-200">Saldo total</p>
-              <span class="rounded-full bg-emerald-400/20 px-3 py-1 text-xs font-bold text-emerald-300">+ 2,4% no mês</span>
-            </div>
-            <p class="mt-3 text-3xl font-extrabold">R$ 8.450,00</p>
+        <!-- Painel ilustrativo (fluxo normal, sem sobreposição) -->
+        <div class="glass-card rounded-3xl p-5 sm:p-7">
+          <div class="flex items-center justify-between gap-3">
+            <p class="text-xs font-semibold uppercase tracking-widest text-emerald-200">Saldo total</p>
+            <span class="rounded-full bg-emerald-400/20 px-3 py-1 text-xs font-bold text-emerald-300">+2,4% no mês</span>
+          </div>
+          <p class="mt-2 text-3xl font-extrabold sm:text-4xl">R$ 8.450,00</p>
 
-            <div class="mt-6 flex h-36 items-end gap-3">
-              <span class="mini-bar h-[45%] flex-1 rounded-t-md bg-emerald-400/60"></span>
-              <span class="mini-bar h-[70%] flex-1 rounded-t-md bg-emerald-400/60"></span>
-              <span class="mini-bar h-[55%] flex-1 rounded-t-md bg-emerald-400/60"></span>
-              <span class="mini-bar h-[82%] flex-1 rounded-t-md bg-emerald-400/60"></span>
-              <span class="mini-bar h-[64%] flex-1 rounded-t-md bg-emerald-400/60"></span>
-              <span class="mini-bar h-[95%] flex-1 rounded-t-md bg-emerald-300"></span>
-            </div>
-            <p class="mt-2 text-xs text-emerald-100/80">Evolução dos últimos 6 meses</p>
+          <div class="mt-6 flex h-44 items-end gap-2 border-b border-white/10 sm:gap-3">
+            <div class="flex h-full flex-1 flex-col justify-end"><span class="mini-bar block h-[45%] rounded-t-md bg-emerald-400/50"></span></div>
+            <div class="flex h-full flex-1 flex-col justify-end"><span class="mini-bar block h-[62%] rounded-t-md bg-emerald-400/50"></span></div>
+            <div class="flex h-full flex-1 flex-col justify-end"><span class="mini-bar block h-[55%] rounded-t-md bg-emerald-400/50"></span></div>
+            <div class="flex h-full flex-1 flex-col justify-end"><span class="mini-bar block h-[78%] rounded-t-md bg-emerald-400/50"></span></div>
+            <div class="flex h-full flex-1 flex-col justify-end"><span class="mini-bar block h-[70%] rounded-t-md bg-emerald-400/50"></span></div>
+            <div class="flex h-full flex-1 flex-col justify-end"><span class="mini-bar block h-[95%] rounded-t-md bg-emerald-300"></span></div>
+          </div>
+          <div class="mt-2 flex gap-2 text-[11px] text-emerald-100/70 sm:gap-3">
+            <span class="flex-1 text-center">Jul</span>
+            <span class="flex-1 text-center">Ago</span>
+            <span class="flex-1 text-center">Set</span>
+            <span class="flex-1 text-center">Out</span>
+            <span class="flex-1 text-center">Nov</span>
+            <span class="flex-1 text-center">Dez</span>
           </div>
 
-          <div class="float-card-delay absolute -bottom-6 -left-4 flex items-center gap-3 rounded-2xl bg-white p-4 shadow-xl sm:-left-8">
-            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-lg">🌱</span>
-            <div>
-              <p class="text-xs text-slate-500">Sobra mensal</p>
-              <p class="font-extrabold text-slate-900">R$ 1.150,00</p>
+          <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div class="flex items-center gap-3 rounded-2xl bg-white p-4 text-slate-900">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-lg">🌱</span>
+              <div>
+                <p class="text-xs text-slate-500">Sobra mensal</p>
+                <p class="font-extrabold">R$ 1.150,00</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 rounded-2xl bg-white p-4 text-slate-900">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-lg">🎯</span>
+              <div>
+                <p class="text-xs text-slate-500">Seu perfil</p>
+                <p class="font-extrabold text-amber-600">Moderado</p>
+              </div>
             </div>
           </div>
+        </div>
 
-          <div class="float-card-delay absolute -top-5 -right-3 rounded-2xl bg-white px-4 py-3 shadow-xl sm:-right-6">
-            <p class="text-xs text-slate-500">Seu perfil</p>
-            <p class="font-extrabold text-amber-600">🎯 Moderado</p>
-          </div>
+      </div>
+    </section>
+
+    <!-- Faixa de destaques -->
+    <section class="border-b border-slate-200 bg-white px-4 py-8 sm:px-8">
+      <div class="mx-auto grid max-w-6xl grid-cols-2 gap-6 lg:grid-cols-4">
+        <div class="flex items-center gap-3">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-xl">🔗</span>
+          <p class="text-sm font-semibold text-slate-700">Open Finance</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-xl">🧾</span>
+          <p class="text-sm font-semibold text-slate-700">Extrato unificado</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-xl">🎯</span>
+          <p class="text-sm font-semibold text-slate-700">Perfil em 2 minutos</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-xl">🔒</span>
+          <p class="text-sm font-semibold text-slate-700">Sem senha bancária</p>
         </div>
       </div>
     </section>
@@ -114,37 +149,37 @@
       <div class="mx-auto max-w-6xl">
         <div class="mx-auto max-w-2xl text-center">
           <p class="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-600">Nossos produtos</p>
-          <h2 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">Produtos e serviços financeiros</h2>
-          <p class="mt-4 text-slate-500">Tudo o que a OTinvest oferece para você organizar o dinheiro e começar a investir com segurança.</p>
+          <h2 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">Tudo em um só lugar</h2>
+          <p class="mt-4 text-slate-500">Organize o dinheiro, economize com inteligência e comece a investir com segurança.</p>
         </div>
 
         <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <article class="feature-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <article class="feature-card flex flex-col rounded-2xl border border-slate-200 bg-white p-6">
             <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-2xl">🧾</span>
             <h3 class="mt-5 text-lg font-bold text-slate-900">Controle de gastos</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-500">Veja fixas e variáveis por categoria e descubra o que mais pesa no orçamento.</p>
-            <a href="#" class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-emerald-600 hover:text-emerald-700">Saiba mais →</a>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-500">Veja despesas fixas e variáveis por categoria e descubra o que mais pesa no orçamento.</p>
+            <a href="#" class="mt-5 text-sm font-semibold text-emerald-600 hover:text-emerald-700">Saiba mais →</a>
           </article>
 
-          <article class="feature-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <article class="feature-card flex flex-col rounded-2xl border border-slate-200 bg-white p-6">
             <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 text-2xl">💡</span>
             <h3 class="mt-5 text-lg font-bold text-slate-900">Sugestões de economia</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-500">Receba dicas personalizadas, como revisar assinaturas e renegociar contas fixas.</p>
-            <a href="#" class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-emerald-600 hover:text-emerald-700">Saiba mais →</a>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-500">Receba dicas personalizadas, como revisar assinaturas e definir limites para o lazer.</p>
+            <a href="#" class="mt-5 text-sm font-semibold text-emerald-600 hover:text-emerald-700">Saiba mais →</a>
           </article>
 
-          <article class="feature-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <article class="feature-card flex flex-col rounded-2xl border border-slate-200 bg-white p-6">
             <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-50 text-2xl">📈</span>
             <h3 class="mt-5 text-lg font-bold text-slate-900">Recomendações de investimento</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-500">Produtos compatíveis com o seu perfil e com o valor que sobra todo mês.</p>
-            <a href="#" class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-emerald-600 hover:text-emerald-700">Saiba mais →</a>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-500">Produtos compatíveis com o seu perfil e com o valor que sobra todo mês.</p>
+            <a href="#" class="mt-5 text-sm font-semibold text-emerald-600 hover:text-emerald-700">Saiba mais →</a>
           </article>
 
-          <article class="feature-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-rose-50 text-2xl">🎯</span>
-            <h3 class="mt-5 text-lg font-bold text-slate-900">Perfil de investidor</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-500">Responda algumas perguntas e descubra se você é conservador, moderado ou arrojado.</p>
-            <a href="#" class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-emerald-600 hover:text-emerald-700">Saiba mais →</a>
+          <article class="feature-card flex flex-col rounded-2xl border border-slate-200 bg-white p-6">
+            <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-rose-50 text-2xl">🔔</span>
+            <h3 class="mt-5 text-lg font-bold text-slate-900">Alertas inteligentes</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-500">Avisos sobre vencimentos, metas e movimentações fora do padrão.</p>
+            <a href="#" class="mt-5 text-sm font-semibold text-emerald-600 hover:text-emerald-700">Saiba mais →</a>
           </article>
         </div>
       </div>
@@ -152,62 +187,100 @@
 
     <!-- Como funciona -->
     <section id="como-funciona" class="bg-white px-4 py-20 sm:px-8 lg:py-28">
-      <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
+      <div class="mx-auto grid max-w-6xl items-start gap-12 lg:grid-cols-2">
         <div>
           <p class="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-600">Como funciona</p>
           <h2 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">Em três passos, do caos à clareza</h2>
-          <p class="mt-4 max-w-lg text-slate-500">Você não precisa ser especialista. A OTinvest faz a leitura das suas finanças e mostra o próximo passo.</p>
+          <p class="mt-4 max-w-lg text-slate-500">Você não precisa ser especialista. A OTinvest lê suas finanças e mostra o próximo passo.</p>
         </div>
 
-        <ol class="space-y-5">
-          <li class="flex gap-5 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+        <ol class="grid gap-4">
+          <li class="flex gap-5 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
             <span class="step-badge flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-lg font-extrabold text-white">1</span>
             <div>
               <h3 class="font-bold text-slate-900">Conecte suas contas</h3>
-              <p class="mt-1 text-sm text-slate-500">Registre seus lançamentos manualmente ou importe pelo Open Finance.</p>
+              <p class="mt-1 text-sm leading-relaxed text-slate-500">Importe pelo Open Finance ou registre seus lançamentos manualmente.</p>
             </div>
           </li>
-          <li class="flex gap-5 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+          <li class="flex gap-5 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
             <span class="step-badge flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-lg font-extrabold text-white">2</span>
             <div>
               <h3 class="font-bold text-slate-900">Receba o diagnóstico</h3>
-              <p class="mt-1 text-sm text-slate-500">Veja quanto sobra por mês e quais categorias pesam mais no seu bolso.</p>
+              <p class="mt-1 text-sm leading-relaxed text-slate-500">Veja quanto sobra por mês e quais categorias pesam mais no seu bolso.</p>
             </div>
           </li>
-          <li class="flex gap-5 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+          <li class="flex gap-5 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
             <span class="step-badge flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-lg font-extrabold text-white">3</span>
             <div>
-              <h3 class="font-bold text-slate-900">Invista com seu perfil</h3>
-              <p class="mt-1 text-sm text-slate-500">Escolha entre opções compatíveis com o seu nível de risco e comece com o valor que sobra.</p>
+              <h3 class="font-bold text-slate-900">Invista com o seu perfil</h3>
+              <p class="mt-1 text-sm leading-relaxed text-slate-500">Escolha opções compatíveis com o seu nível de risco e comece com o valor que sobra.</p>
             </div>
           </li>
         </ol>
       </div>
     </section>
 
+    <!-- Perfil de investidor -->
+    <section id="perfil" class="px-4 py-20 sm:px-8 lg:py-28">
+      <div class="mx-auto max-w-6xl">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-600">Perfil de investidor</p>
+          <h2 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">Investir começa por conhecer você</h2>
+          <p class="mt-4 text-slate-500">Responda algumas perguntas. Não existem respostas certas ou erradas.</p>
+        </div>
+
+        <div class="mt-12 grid gap-5 md:grid-cols-3">
+          <article class="rounded-2xl border border-slate-200 bg-white p-6">
+            <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-2xl">🛡️</span>
+            <h3 class="mt-5 text-lg font-bold text-slate-900">Conservador</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-500">Prioriza a preservação do dinheiro e menor risco de oscilação.</p>
+          </article>
+
+          <article class="profile-active rounded-2xl border-2 p-6">
+            <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-2xl shadow-sm">⚖️</span>
+            <div class="mt-5 flex items-center gap-2">
+              <h3 class="text-lg font-bold text-slate-900">Moderado</h3>
+              <span class="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">Seu perfil</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Equilibra segurança e oscilações para crescer no médio prazo.</p>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 bg-white p-6">
+            <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 text-2xl">🚀</span>
+            <h3 class="mt-5 text-lg font-bold text-slate-900">Arrojado</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-500">Aceita maior risco em troca de potencial de retorno no longo prazo.</p>
+          </article>
+        </div>
+
+        <p class="mx-auto mt-8 max-w-2xl rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-center text-sm leading-relaxed text-emerald-900">
+          As recomendações consideram seu perfil <strong>e</strong> a sobra mensal, para evitar sugestões que comprometam seu orçamento.
+        </p>
+      </div>
+    </section>
+
     <!-- Segurança -->
-    <section id="seguranca" class="px-4 py-20 sm:px-8 lg:py-24">
+    <section id="seguranca" class="px-4 pb-20 sm:px-8 lg:pb-28">
       <div class="mx-auto max-w-6xl rounded-3xl bg-emerald-950 p-8 text-white sm:p-12">
         <div class="grid gap-10 md:grid-cols-3">
-          <div class="md:col-span-1">
+          <div>
             <p class="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-300">Segurança</p>
             <h2 class="mt-3 text-3xl font-extrabold leading-tight">Seu dinheiro e seus dados protegidos</h2>
           </div>
           <div class="grid gap-6 sm:grid-cols-3 md:col-span-2">
-            <div>
+            <div class="rounded-2xl bg-white/5 p-5">
               <span class="text-3xl">🔐</span>
               <h3 class="mt-3 font-bold">Dados criptografados</h3>
-              <p class="mt-1 text-sm text-emerald-100/70">Suas informações trafegam com proteção de ponta a ponta.</p>
+              <p class="mt-1 text-sm leading-relaxed text-emerald-100/70">Suas informações trafegam com proteção de ponta a ponta.</p>
             </div>
-            <div>
+            <div class="rounded-2xl bg-white/5 p-5">
               <span class="text-3xl">🛡️</span>
               <h3 class="mt-3 font-bold">Acesso com confirmação</h3>
-              <p class="mt-1 text-sm text-emerald-100/70">Autenticação em duas etapas para proteger sua conta.</p>
+              <p class="mt-1 text-sm leading-relaxed text-emerald-100/70">Autenticação em duas etapas para proteger sua conta.</p>
             </div>
-            <div>
+            <div class="rounded-2xl bg-white/5 p-5">
               <span class="text-3xl">🔔</span>
               <h3 class="mt-3 font-bold">Alertas em tempo real</h3>
-              <p class="mt-1 text-sm text-emerald-100/70">Avisos sobre vencimentos e movimentações fora do padrão.</p>
+              <p class="mt-1 text-sm leading-relaxed text-emerald-100/70">Avisos sobre vencimentos e movimentações fora do padrão.</p>
             </div>
           </div>
         </div>
@@ -216,10 +289,10 @@
 
     <!-- Chamada final -->
     <section class="px-4 pb-24 sm:px-8">
-      <div class="cta-band mx-auto flex max-w-6xl flex-col items-center gap-6 rounded-3xl px-8 py-14 text-center text-white shadow-2xl sm:py-16">
-        <h2 class="text-3xl font-extrabold sm:text-4xl">Pronto para organizar o seu dinheiro?</h2>
-        <p class="max-w-xl text-emerald-50/90">Abra sua conta em poucos minutos e veja, já no primeiro acesso, quanto você pode começar a investir.</p>
-        <a href="#" class="inline-flex items-center justify-center rounded-xl bg-white px-8 py-3.5 text-base font-bold text-emerald-800 shadow-lg transition hover:-translate-y-0.5 hover:bg-emerald-50">Abra sua conta grátis</a>
+      <div class="cta-band mx-auto flex max-w-6xl flex-col items-center gap-6 rounded-3xl px-6 py-14 text-center text-white sm:px-8 sm:py-16">
+        <h2 class="text-3xl font-extrabold sm:text-4xl">Seu próximo passo começa aqui.</h2>
+        <p class="max-w-xl text-emerald-50/90">Crie sua conta gratuita e cuide do seu dinheiro com mais clareza. Em poucos minutos você vê quanto pode começar a investir.</p>
+        <a href="#" class="inline-flex items-center justify-center rounded-xl bg-white px-8 py-3.5 text-base font-bold text-emerald-800 shadow-lg transition hover:bg-emerald-50">Criar minha conta grátis</a>
       </div>
     </section>
   </main>
@@ -239,14 +312,14 @@
         <ul class="mt-3 space-y-2 text-sm text-slate-500">
           <li><a href="#" class="hover:text-emerald-600">Controle de gastos</a></li>
           <li><a href="#" class="hover:text-emerald-600">Investimentos</a></li>
-          <li><a href="#" class="hover:text-emerald-600">Perfil de investidor</a></li>
+          <li><a href="#perfil" class="hover:text-emerald-600">Perfil de investidor</a></li>
         </ul>
       </div>
       <div>
         <h4 class="text-sm font-bold text-slate-900">Institucional</h4>
         <ul class="mt-3 space-y-2 text-sm text-slate-500">
           <li><a href="#" class="hover:text-emerald-600">Sobre nós</a></li>
-          <li><a href="#" class="hover:text-emerald-600">Segurança</a></li>
+          <li><a href="#seguranca" class="hover:text-emerald-600">Segurança</a></li>
           <li><a href="#" class="hover:text-emerald-600">Para empresas</a></li>
         </ul>
       </div>
