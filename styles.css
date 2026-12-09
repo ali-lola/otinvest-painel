@@ -1,7 +1,8 @@
 /* ==========================================================
    styles.css | Página inicial OTinvest
-   Identidade: verde-esmeralda (#10B981 / #0F766E) sobre
-   fundo escuro (#022C22) e neutros slate.
+   Estilo: layout institucional com barra utilitária, cabeçalho
+   branco, hero verde, cards com destaque e rodapé escuro.
+   Paleta: verdes esmeralda (#10B981 / #0F766E / #022C22) e neutros slate.
    Complementa o Tailwind CSS (layout e utilitários no HTML).
    Tipografia: Inter
    ========================================================== */
@@ -10,18 +11,25 @@ body {
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
-/* Fundo do hero: gradiente escuro com brilhos esmeralda */
-.hero-bg {
-  background:
-    radial-gradient(circle at 85% 15%, rgba(52, 211, 153, 0.22), transparent 40%),
-    radial-gradient(circle at 5% 100%, rgba(15, 118, 110, 0.4), transparent 45%),
-    linear-gradient(160deg, #022c22 0%, #064e3b 55%, #042f2e 100%);
-}
-
 /* Logotipo com gradiente */
 .logo-mark {
   background: linear-gradient(135deg, #10b981 0%, #0f766e 100%);
   box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.6);
+}
+
+/* Fundo do hero */
+.hero-bg {
+  background:
+    radial-gradient(circle at 90% 10%, rgba(52, 211, 153, 0.2), transparent 40%),
+    radial-gradient(circle at 0% 100%, rgba(15, 118, 110, 0.45), transparent 45%),
+    linear-gradient(160deg, #065f46 0%, #064e3b 50%, #022c22 100%);
+}
+
+/* Painel ilustrativo do hero */
+.hero-panel {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
 }
 
 /* Botão principal */
@@ -37,33 +45,38 @@ body {
   filter: brightness(1.05);
 }
 
-/* Botão secundário com contorno */
-.btn-ghost {
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  transition: background-color 0.2s ease;
+/* Botão secundário com contorno (hero) */
+.btn-outline {
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.btn-ghost:hover {
+.btn-outline:hover {
   background-color: rgba(255, 255, 255, 0.1);
+  border-color: #ffffff;
 }
 
-/* Painel ilustrativo do hero */
-.glass-card {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+/* Cartões de acesso rápido */
+.quick-tile {
+  border: 1px solid #e2e8f0;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-/* Cartões de produtos */
-.feature-card {
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.feature-card:hover {
+.quick-tile:hover {
   border-color: #6ee7b7;
-  box-shadow: 0 18px 30px -22px rgba(15, 118, 110, 0.45);
+  box-shadow: 0 14px 28px -18px rgba(15, 118, 110, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Cartões de produtos e conteúdos */
+.card-hover {
+  transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.card-hover:hover {
+  border-color: #6ee7b7;
+  box-shadow: 0 20px 35px -24px rgba(15, 118, 110, 0.5);
+  transform: translateY(-4px);
 }
 
 /* Cartão do perfil selecionado */
@@ -77,6 +90,24 @@ body {
 .step-badge {
   background: linear-gradient(135deg, #10b981, #0f766e);
   box-shadow: 0 8px 18px -8px rgba(15, 118, 110, 0.7);
+}
+
+/* Miniaturas dos conteúdos */
+.thumb-1 { background: linear-gradient(135deg, #d1fae5, #6ee7b7); }
+.thumb-2 { background: linear-gradient(135deg, #ccfbf1, #5eead4); }
+.thumb-3 { background: linear-gradient(135deg, #dcfce7, #86efac); }
+
+/* Etiqueta de categoria */
+.tag {
+  display: inline-block;
+  border-radius: 9999px;
+  background: #ecfdf5;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #047857;
 }
 
 /* Faixa de chamada final */
@@ -96,12 +127,6 @@ body {
   transform-origin: bottom center;
   animation: grow-y 0.9s ease-out both;
 }
-
-.flex > div:nth-child(2) > .mini-bar { animation-delay: 0.1s; }
-.flex > div:nth-child(3) > .mini-bar { animation-delay: 0.2s; }
-.flex > div:nth-child(4) > .mini-bar { animation-delay: 0.3s; }
-.flex > div:nth-child(5) > .mini-bar { animation-delay: 0.4s; }
-.flex > div:nth-child(6) > .mini-bar { animation-delay: 0.5s; }
 
 /* Respeita quem prefere menos movimento */
 @media (prefers-reduced-motion: reduce) {
