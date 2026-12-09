@@ -1,0 +1,88 @@
+/* ==========================================================
+   styles.css | Identidade visual OTinvest
+   Complementa o Tailwind CSS (layout e utilitários no HTML)
+   Paleta: verde-esmeralda (#10B981 / #0F766E) + neutros slate
+   Tipografia: Inter
+   ========================================================== */
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Logotipo com gradiente */
+.logo-mark {
+  background: linear-gradient(135deg, #10b981 0%, #0f766e 100%);
+  box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.6);
+}
+
+/* Cartão de destaque */
+.hero-card {
+  background:
+    radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.18), transparent 40%),
+    linear-gradient(135deg, #064e3b 0%, #0f766e 55%, #115e59 100%);
+}
+
+/* Sombra padrão dos cartões */
+.card {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 25px -15px rgba(15, 23, 42, 0.15);
+}
+
+/* Item de navegação ativo */
+.nav-active {
+  background: linear-gradient(135deg, #10b981, #0f766e);
+  color: #ffffff;
+  box-shadow: 0 8px 18px -8px rgba(15, 118, 110, 0.7);
+}
+
+/* Escala de tolerância ao risco */
+.risk-scale {
+  background: linear-gradient(90deg, #34d399 0%, #fbbf24 50%, #f87171 100%);
+}
+
+.risk-marker {
+  position: absolute;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 4px solid #0f766e;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+}
+
+/* Animações das barras e colunas do gráfico */
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes grow-y {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+.bar-animate {
+  transform-origin: left center;
+  animation: grow-x 0.9s ease-out both;
+}
+
+.col-animate {
+  transform-origin: bottom center;
+  animation: grow-y 0.8s ease-out both;
+}
+
+/* Rolagem horizontal suave da tabela no celular */
+.table-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

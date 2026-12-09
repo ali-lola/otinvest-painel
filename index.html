@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OTinvest | Painel Financeiro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Menu lateral (desktop) -->
+  <aside class="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-slate-200 bg-white lg:flex">
+    <div class="flex items-center gap-3 px-6 py-6">
+      <div class="logo-mark flex h-10 w-10 items-center justify-center rounded-xl text-sm font-extrabold text-white">OT</div>
+      <div>
+        <p class="text-lg font-extrabold leading-none text-slate-900">OTinvest</p>
+        <p class="mt-1 text-xs text-slate-500">Organize · Economize · Invista</p>
+      </div>
+    </div>
+
+    <nav class="flex-1 space-y-1 px-4">
+      <a href="#" class="nav-active flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold">🏠 Painel</a>
+      <a href="#" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-700">🧾 Extrato</a>
+      <a href="#" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-700">🗂️ Categorias</a>
+      <a href="#" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-700">📈 Investimentos</a>
+      <a href="#" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-700">👤 Meu perfil</a>
+      <a href="#" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-700">⚙️ Configurações</a>
+    </nav>
+
+    <div class="m-4 flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3">
+      <div class="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 font-bold text-emerald-700">AL</div>
+      <div class="min-w-0">
+        <p class="truncate text-sm font-semibold text-slate-900">Aline Loiola</p>
+        <p class="truncate text-xs text-slate-500">aline@email.com</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Cabeçalho (mobile/tablet) -->
+  <header class="sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-white/90 px-4 py-3 backdrop-blur lg:hidden">
+    <div class="flex items-center gap-2">
+      <div class="logo-mark flex h-9 w-9 items-center justify-center rounded-xl text-sm font-extrabold text-white">OT</div>
+      <span class="font-extrabold text-slate-900">OTinvest</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" aria-label="Notificações" class="relative flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-lg">
+        🔔
+        <span class="absolute right-2 top-2 h-2.5 w-2.5 rounded-full bg-rose-500 ring-2 ring-white"></span>
+      </button>
+      <div class="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 font-bold text-emerald-700">AL</div>
+    </div>
+  </header>
+
+  <main class="px-4 pb-28 pt-6 sm:px-6 lg:ml-64 lg:px-10 lg:pb-12 lg:pt-10">
+
+    <!-- Boas-vindas -->
+    <section class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="text-sm font-semibold text-emerald-600">Dezembro de 2026</p>
+        <h1 class="text-2xl font-extrabold text-slate-900 sm:text-3xl">Olá, Aline 👋</h1>
+        <p class="mt-1 text-slate-500">Veja como estão suas finanças e quanto você pode investir.</p>
+      </div>
+      <button type="button" class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-600/30 transition hover:bg-emerald-700">
+        ➕ Novo lançamento
+      </button>
+    </section>
+
+    <!-- Aviso de registro incompleto (US3 - critério 3) -->
+    <section class="mt-6 flex flex-col gap-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:flex-row sm:items-center">
+      <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-xl">⚠️</div>
+      <div class="flex-1">
+        <p class="font-bold text-amber-800">Termine seu registro financeiro para melhores sugestões</p>
+        <div class="mt-2 h-2 w-full rounded-full bg-amber-200">
+          <div class="bar-animate h-2 w-[70%] rounded-full bg-amber-500"></div>
+        </div>
+        <p class="mt-1 text-xs text-amber-700">70% concluído · Falta informar o saldo da sua conta secundária.</p>
+      </div>
+      <a href="#" class="inline-flex justify-center rounded-xl bg-white px-4 py-2 text-sm font-semibold text-amber-700 shadow-sm ring-1 ring-amber-200 transition hover:bg-amber-100">Completar</a>
+    </section>
+
+    <!-- Indicadores -->
+    <section class="mt-6 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+      <article class="hero-card card rounded-2xl p-4 text-white sm:p-5">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-semibold uppercase tracking-wide text-emerald-100 sm:text-sm">Saldo atual</p>
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 text-lg">💳</span>
+        </div>
+        <p class="mt-3 text-xl font-extrabold sm:text-2xl">R$ 8.450,00</p>
+        <p class="mt-1 text-xs text-emerald-100">Soma de todas as contas</p>
+      </article>
+
+      <article class="card rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 sm:text-sm">Gastos do mês</p>
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-50 text-lg">🧾</span>
+        </div>
+        <p class="mt-3 text-xl font-extrabold text-slate-900 sm:text-2xl">R$ 3.217,80</p>
+        <p class="mt-1 text-xs text-slate-500">Fixas + variáveis</p>
+      </article>
+
+      <article class="card rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 sm:text-sm">Sobra mensal</p>
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-lg">🌱</span>
+        </div>
+        <p class="mt-3 text-xl font-extrabold text-emerald-600 sm:text-2xl">R$ 1.150,00</p>
+        <p class="mt-1 text-xs text-slate-500">Estimativa para investir</p>
+      </article>
+
+      <article class="card rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 sm:text-sm">Perfil</p>
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-lg">🎯</span>
+        </div>
+        <p class="mt-3 text-xl font-extrabold text-slate-900 sm:text-2xl">Moderado</p>
+        <p class="mt-1 text-xs text-slate-500">Perfil de investidor</p>
+      </article>
+    </section>
+
+    <div class="mt-6 grid gap-6 xl:grid-cols-3">
+
+      <!-- Coluna principal -->
+      <div class="space-y-6 xl:col-span-2">
+
+        <!-- Fixas x Variáveis (US3 - critérios 1 e 2) -->
+        <article class="card rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+          <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+            <h2 class="text-lg font-bold text-slate-900">Onde seu dinheiro está indo</h2>
+            <span class="text-sm text-slate-500">Dezembro · 5 categorias</span>
+          </div>
+
+          <div class="mt-5 flex h-4 overflow-hidden rounded-full bg-slate-100">
+            <div class="bg-emerald-500 w-[56%]"></div>
+            <div class="bg-amber-400 w-[44%]"></div>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <p class="flex items-center gap-2"><span class="h-3 w-3 rounded-full bg-emerald-500"></span>Fixas · <strong>R$ 1.797,80</strong></p>
+            <p class="flex items-center gap-2"><span class="h-3 w-3 rounded-full bg-amber-400"></span>Variáveis · <strong>R$ 1.420,00</strong></p>
+          </div>
+
+          <!-- Indicador de maior comprometimento -->
+          <ul class="mt-6 space-y-3">
+            <li class="rounded-xl border border-rose-200 bg-rose-50/60 p-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-white text-lg shadow-sm">🏠</span>
+                  <div>
+                    <p class="font-semibold text-slate-900">Moradia
+                      <span class="ml-1 rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-rose-700">Maior impacto</span>
+                    </p>
+                    <p class="text-xs text-slate-500">Despesa fixa</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <p class="font-bold text-slate-900">R$ 1.450,00</p>
+                  <p class="text-xs font-semibold text-rose-600">45% do orçamento</p>
+                </div>
+              </div>
+              <div class="mt-3 h-2 rounded-full bg-slate-200"><div class="bar-animate h-2 w-[45%] rounded-full bg-rose-500"></div></div>
+            </li>
+
+            <li class="rounded-xl border border-slate-200 p-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-50 text-lg">🛒</span>
+                  <div><p class="font-semibold text-slate-900">Alimentação</p><p class="text-xs text-slate-500">Despesa variável</p></div>
+                </div>
+                <div class="text-right"><p class="font-bold text-slate-900">R$ 690,00</p><p class="text-xs text-slate-500">21% do orçamento</p></div>
+              </div>
+              <div class="mt-3 h-2 rounded-full bg-slate-200"><div class="bar-animate h-2 w-[21%] rounded-full bg-amber-400"></div></div>
+            </li>
+
+            <li class="rounded-xl border border-slate-200 p-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-50 text-lg">🚗</span>
+                  <div><p class="font-semibold text-slate-900">Transporte</p><p class="text-xs text-slate-500">Despesa variável</p></div>
+                </div>
+                <div class="text-right"><p class="font-bold text-slate-900">R$ 420,00</p><p class="text-xs text-slate-500">13% do orçamento</p></div>
+              </div>
+              <div class="mt-3 h-2 rounded-full bg-slate-200"><div class="bar-animate h-2 w-[13%] rounded-full bg-amber-400"></div></div>
+            </li>
+
+            <li class="rounded-xl border border-slate-200 p-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-50 text-lg">📺</span>
+                  <div><p class="font-semibold text-slate-900">Assinaturas</p><p class="text-xs text-slate-500">Despesa fixa</p></div>
+                </div>
+                <div class="text-right"><p class="font-bold text-slate-900">R$ 347,80</p><p class="text-xs text-slate-500">11% do orçamento</p></div>
+              </div>
+              <div class="mt-3 h-2 rounded-full bg-slate-200"><div class="bar-animate h-2 w-[11%] rounded-full bg-emerald-500"></div></div>
+            </li>
+
+            <li class="rounded-xl border border-slate-200 p-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-50 text-lg">🎬</span>
+                  <div><p class="font-semibold text-slate-900">Lazer</p><p class="text-xs text-slate-500">Despesa variável</p></div>
+                </div>
+                <div class="text-right"><p class="font-bold text-slate-900">R$ 310,00</p><p class="text-xs text-slate-500">10% do orçamento</p></div>
+              </div>
+              <div class="mt-3 h-2 rounded-full bg-slate-200"><div class="bar-animate h-2 w-[10%] rounded-full bg-amber-400"></div></div>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Gráfico semanal (US2 - critério 3) -->
+        <article class="card rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-bold text-slate-900">Gastos por semana</h2>
+            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">Dezembro</span>
+          </div>
+          <div class="mt-6 flex h-52 items-end justify-around gap-4 border-b border-slate-200 px-2">
+            <div class="flex h-full flex-col items-center justify-end">
+              <div class="col-animate h-[127px] w-10 rounded-t-lg bg-gradient-to-t from-emerald-600 to-emerald-400 sm:w-14"></div>
+              <span class="mt-2 text-xs text-slate-500">Semana 1</span>
+            </div>
+            <div class="flex h-full flex-col items-center justify-end">
+              <div class="col-animate h-[140px] w-10 rounded-t-lg bg-gradient-to-t from-emerald-600 to-emerald-400 sm:w-14"></div>
+              <span class="mt-2 text-xs text-slate-500">Semana 2</span>
+            </div>
+            <div class="flex h-full flex-col items-center justify-end">
+              <div class="col-animate h-[118px] w-10 rounded-t-lg bg-gradient-to-t from-emerald-600 to-emerald-400 sm:w-14"></div>
+              <span class="mt-2 text-xs text-slate-500">Semana 3</span>
+            </div>
+            <div class="flex h-full flex-col items-center justify-end">
+              <div class="col-animate h-[113px] w-10 rounded-t-lg bg-gradient-to-t from-emerald-600 to-emerald-400 sm:w-14"></div>
+              <span class="mt-2 text-xs text-slate-500">Semana 4</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Extrato (US2 - critério 3) -->
+        <article class="card rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+          <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+            <h2 class="text-lg font-bold text-slate-900">Extrato geral</h2>
+            <span class="text-sm text-slate-500">Mais recentes primeiro</span>
+          </div>
+
+          <div class="table-scroll -mx-5 mt-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+            <table class="w-full min-w-[600px] text-left text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
+                  <th class="py-3 pr-4 font-semibold">Data</th>
+                  <th class="py-3 pr-4 font-semibold">Descrição</th>
+                  <th class="py-3 pr-4 font-semibold">Categoria</th>
+                  <th class="py-3 pr-4 font-semibold">Pagamento</th>
+                  <th class="py-3 pr-4 font-semibold">Origem</th>
+                  <th class="py-3 text-right font-semibold">Valor</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr class="transition hover:bg-slate-50">
+                  <td class="py-3 pr-4 text-slate-500">08/12/2026</td>
+                  <td class="py-3 pr-4 font-medium text-slate-900">Conta de energia</td>
+                  <td class="py-3 pr-4">Moradia</td>
+                  <td class="py-3 pr-4">Débito automático</td>
+                  <td class="py-3 pr-4"><span class="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-700">Open Finance</span></td>
+                  <td class="py-3 text-right font-semibold text-slate-900">R$ 186,40</td>
+                </tr>
+                <tr class="transition hover:bg-slate-50">
+                  <td class="py-3 pr-4 text-slate-500">07/12/2026</td>
+                  <td class="py-3 pr-4 font-medium text-slate-900">Cinema</td>
+                  <td class="py-3 pr-4">Lazer</td>
+                  <td class="py-3 pr-4">Cartão de crédito</td>
+                  <td class="py-3 pr-4"><span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">Manual</span></td>
+                  <td class="py-3 text-right font-semibold text-slate-900">R$ 62,00</td>
+                </tr>
+                <tr class="transition hover:bg-slate-50">
+                  <td class="py-3 pr-4 text-slate-500">06/12/2026</td>
+                  <td class="py-3 pr-4 font-medium text-slate-900">Netflix</td>
+                  <td class="py-3 pr-4">Assinaturas</td>
+                  <td class="py-3 pr-4">Cartão de crédito</td>
+                  <td class="py-3 pr-4"><span class="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-700">Open Finance</span></td>
+                  <td class="py-3 text-right font-semibold text-slate-900">R$ 55,90</td>
+                </tr>
+                <tr class="transition hover:bg-slate-50">
+                  <td class="py-3 pr-4 text-slate-500">05/12/2026</td>
+                  <td class="py-3 pr-4 font-medium text-slate-900">Uber</td>
+                  <td class="py-3 pr-4">Transporte</td>
+                  <td class="py-3 pr-4">Pix</td>
+                  <td class="py-3 pr-4"><span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">Manual</span></td>
+                  <td class="py-3 text-right font-semibold text-slate-900">R$ 38,90</td>
+                </tr>
+                <tr class="transition hover:bg-slate-50">
+                  <td class="py-3 pr-4 text-slate-500">03/12/2026</td>
+                  <td class="py-3 pr-4 font-medium text-slate-900">Supermercado Pão Bom</td>
+                  <td class="py-3 pr-4">Alimentação</td>
+                  <td class="py-3 pr-4">Cartão de crédito</td>
+                  <td class="py-3 pr-4"><span class="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-700">Open Finance</span></td>
+                  <td class="py-3 text-right font-semibold text-slate-900">R$ 412,50</td>
+                </tr>
+                <tr class="transition hover:bg-slate-50">
+                  <td class="py-3 pr-4 text-slate-500">02/12/2026</td>
+                  <td class="py-3 pr-4 font-medium text-slate-900">Aluguel do apartamento</td>
+                  <td class="py-3 pr-4">Moradia</td>
+                  <td class="py-3 pr-4">Débito automático</td>
+                  <td class="py-3 pr-4"><span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">Manual</span></td>
+                  <td class="py-3 text-right font-semibold text-slate-900">R$ 1.450,00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <!-- Coluna lateral -->
+      <div class="space-y-6">
+
+        <!-- Sugestões (US3 - critério 2) -->
+        <article class="card rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+          <h2 class="flex items-center gap-2 text-lg font-bold text-slate-900">💡 Sugestões para economizar</h2>
+          <ul class="mt-4 space-y-3">
+            <li class="flex gap-3 rounded-xl bg-emerald-50 p-4">
+              <span class="text-xl">✂️</span>
+              <p class="text-sm leading-relaxed text-slate-700"><strong>Revise suas assinaturas.</strong> Cancelar a Netflix libera <strong>R$ 670,80 por ano</strong> para investir.</p>
+            </li>
+            <li class="flex gap-3 rounded-xl bg-amber-50 p-4">
+              <span class="text-xl">🏠</span>
+              <p class="text-sm leading-relaxed text-slate-700"><strong>Moradia pesa 45%.</strong> Renegociar valores fixos pode liberar até <strong>R$ 150/mês</strong>.</p>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Perfil de investidor (US4) -->
+        <article class="card rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Seu perfil de investidor</p>
+              <h2 class="text-xl font-extrabold text-slate-900">Moderado</h2>
+            </div>
+            <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-700">Equilibrado</span>
+          </div>
+
+          <div class="relative mt-6 h-3 rounded-full risk-scale">
+            <span class="risk-marker left-[50%]"></span>
+          </div>
+          <div class="mt-3 flex justify-between text-xs font-medium text-slate-500">
+            <span>Conservador</span><span>Moderado</span><span>Arrojado</span>
+          </div>
+
+          <div class="mt-5 grid grid-cols-2 gap-3 text-center">
+            <div class="rounded-xl bg-slate-50 p-3">
+              <p class="text-xs text-slate-500">Tolerância ao risco</p>
+              <p class="font-bold text-slate-900">Média · 6/10</p>
+            </div>
+            <div class="rounded-xl bg-slate-50 p-3">
+              <p class="text-xs text-slate-500">Sobra mensal</p>
+              <p class="font-bold text-slate-900">R$ 1.150,00</p>
+            </div>
+          </div>
+
+          <p class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm leading-relaxed text-slate-700">
+            Cruzando seu perfil com a sobra, você pode aportar cerca de <strong>R$ 800/mês</strong> (70% da sobra) em ativos de risco baixo e médio.
+          </p>
+        </article>
+
+        <!-- Recomendações (US5 - critérios 1 e 3) -->
+        <article class="card rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+          <h2 class="text-lg font-bold text-slate-900">Recomendações para você</h2>
+          <p class="mt-1 text-xs text-slate-500">Apenas produtos compatíveis com o perfil Moderado</p>
+          <ul class="mt-4 space-y-3">
+            <li class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 p-4">
+              <div>
+                <p class="font-semibold text-slate-900">Tesouro Selic 2029</p>
+                <p class="text-xs text-slate-500">Rentabilidade estimada: <span class="font-semibold text-emerald-600">11,2% a.a.</span></p>
+              </div>
+              <span class="shrink-0 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-700">Risco baixo</span>
+            </li>
+            <li class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 p-4">
+              <div>
+                <p class="font-semibold text-slate-900">CDB Liquidez Diária</p>
+                <p class="text-xs text-slate-500">Rentabilidade estimada: <span class="font-semibold text-emerald-600">10,8% a.a.</span></p>
+              </div>
+              <span class="shrink-0 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-700">Risco baixo</span>
+            </li>
+            <li class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 p-4">
+              <div>
+                <p class="font-semibold text-slate-900">Tesouro IPCA+ 2035</p>
+                <p class="text-xs text-slate-500">Rentabilidade estimada: <span class="font-semibold text-emerald-600">IPCA + 6,4% a.a.</span></p>
+              </div>
+              <span class="shrink-0 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-700">Risco médio</span>
+            </li>
+          </ul>
+          <p class="mt-4 text-[11px] leading-relaxed text-slate-400">Valores ilustrativos para fins acadêmicos. Não constituem recomendação de investimento.</p>
+        </article>
+
+        <!-- Notificações (US5 - critérios 2 e 4) -->
+        <article class="card rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-3">
+            <h2 class="text-lg font-bold text-slate-900">🔔 Notificações</h2>
+            <label class="relative inline-flex cursor-pointer items-center">
+              <input type="checkbox" class="peer sr-only" checked aria-label="Ativar notificações push" />
+              <span class="relative h-6 w-11 rounded-full bg-slate-300 transition after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition-all after:content-[''] peer-checked:bg-emerald-600 peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-400"></span>
+            </label>
+          </div>
+          <p class="mt-1 text-xs text-slate-500">Push sobre novas oportunidades de investimento</p>
+
+          <ul class="mt-4 space-y-2">
+            <li class="flex gap-3 rounded-xl bg-slate-50 p-3 text-sm text-slate-700">
+              <span>📅</span><p>Conta de energia vence em <strong>3 dias</strong>.</p>
+            </li>
+            <li class="flex gap-3 rounded-xl bg-slate-50 p-3 text-sm text-slate-700">
+              <span>📉</span><p>Taxa do Tesouro Selic variou <strong>+0,25 p.p.</strong> hoje.</p>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- Menu inferior (mobile) -->
+  <nav class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-slate-200 bg-white/95 px-2 py-2 backdrop-blur lg:hidden">
+    <a href="#" class="flex flex-col items-center gap-1 rounded-xl py-1 text-[11px] font-semibold text-emerald-700">
+      <span class="text-lg">🏠</span>Painel
+    </a>
+    <a href="#" class="flex flex-col items-center gap-1 rounded-xl py-1 text-[11px] font-medium text-slate-500">
+      <span class="text-lg">🧾</span>Extrato
+    </a>
+    <a href="#" class="flex flex-col items-center gap-1 rounded-xl py-1 text-[11px] font-medium text-slate-500">
+      <span class="text-lg">📈</span>Investir
+    </a>
+    <a href="#" class="flex flex-col items-center gap-1 rounded-xl py-1 text-[11px] font-medium text-slate-500">
+      <span class="text-lg">👤</span>Perfil
+    </a>
+  </nav>
+
+</body>
+</html>
