@@ -1,9 +1,7 @@
 /* ==========================================================
-   styles.css | Página inicial OTinvest
-   Estilo: layout institucional com barra utilitária, cabeçalho
-   branco, hero verde, cards com destaque e rodapé escuro.
-   Paleta: verdes esmeralda (#10B981 / #0F766E / #022C22) e neutros slate.
-   Complementa o Tailwind CSS (layout e utilitários no HTML).
+   styles.css | Identidade visual OTinvest
+   Complementa o Tailwind CSS (layout e utilitários no HTML)
+   Paleta: verde-esmeralda (#10B981 / #0F766E) + neutros slate
    Tipografia: Inter
    ========================================================== */
 
@@ -17,115 +15,66 @@ body {
   box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.6);
 }
 
-/* Fundo do hero */
-.hero-bg {
+/* Cartão de destaque */
+.hero-card {
   background:
-    radial-gradient(circle at 90% 10%, rgba(52, 211, 153, 0.2), transparent 40%),
-    radial-gradient(circle at 0% 100%, rgba(15, 118, 110, 0.45), transparent 45%),
-    linear-gradient(160deg, #065f46 0%, #064e3b 50%, #022c22 100%);
+    radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.18), transparent 40%),
+    linear-gradient(135deg, #064e3b 0%, #0f766e 55%, #115e59 100%);
 }
 
-/* Painel ilustrativo do hero */
-.hero-panel {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+/* Sombra padrão dos cartões */
+.card {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 25px -15px rgba(15, 23, 42, 0.15);
 }
 
-/* Botão principal */
-.btn-primary {
-  background: linear-gradient(135deg, #34d399, #10b981);
-  color: #022c22;
-  box-shadow: 0 10px 25px -12px rgba(52, 211, 153, 0.8);
-  transition: transform 0.2s ease, filter 0.2s ease;
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.05);
-}
-
-/* Botão secundário com contorno (hero) */
-.btn-outline {
-  border: 2px solid rgba(255, 255, 255, 0.5);
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.btn-outline:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-color: #ffffff;
-}
-
-/* Cartões de acesso rápido */
-.quick-tile {
-  border: 1px solid #e2e8f0;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.quick-tile:hover {
-  border-color: #6ee7b7;
-  box-shadow: 0 14px 28px -18px rgba(15, 118, 110, 0.5);
-  transform: translateY(-2px);
-}
-
-/* Cartões de produtos e conteúdos */
-.card-hover {
-  transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
-}
-
-.card-hover:hover {
-  border-color: #6ee7b7;
-  box-shadow: 0 20px 35px -24px rgba(15, 118, 110, 0.5);
-  transform: translateY(-4px);
-}
-
-/* Cartão do perfil selecionado */
-.profile-active {
-  background: linear-gradient(160deg, #ecfdf5 0%, #ccfbf1 100%);
-  border-color: #10b981;
-  box-shadow: 0 20px 40px -28px rgba(15, 118, 110, 0.6);
-}
-
-/* Números dos passos */
-.step-badge {
+/* Item de navegação ativo */
+.nav-active {
   background: linear-gradient(135deg, #10b981, #0f766e);
+  color: #ffffff;
   box-shadow: 0 8px 18px -8px rgba(15, 118, 110, 0.7);
 }
 
-/* Miniaturas dos conteúdos */
-.thumb-1 { background: linear-gradient(135deg, #d1fae5, #6ee7b7); }
-.thumb-2 { background: linear-gradient(135deg, #ccfbf1, #5eead4); }
-.thumb-3 { background: linear-gradient(135deg, #dcfce7, #86efac); }
+/* Escala de tolerância ao risco */
+.risk-scale {
+  background: linear-gradient(90deg, #34d399 0%, #fbbf24 50%, #f87171 100%);
+}
 
-/* Etiqueta de categoria */
-.tag {
-  display: inline-block;
+.risk-marker {
+  position: absolute;
+  top: 50%;
+  width: 20px;
+  height: 20px;
   border-radius: 9999px;
-  background: #ecfdf5;
-  padding: 0.25rem 0.75rem;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: #047857;
+  background: #ffffff;
+  border: 4px solid #0f766e;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
 }
 
-/* Faixa de chamada final */
-.cta-band {
-  background:
-    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.18), transparent 40%),
-    linear-gradient(135deg, #059669 0%, #0f766e 100%);
+/* Animações das barras e colunas do gráfico */
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
 }
 
-/* Animação de crescimento das barras do painel */
 @keyframes grow-y {
   from { transform: scaleY(0); }
   to   { transform: scaleY(1); }
 }
 
-.mini-bar {
+.bar-animate {
+  transform-origin: left center;
+  animation: grow-x 0.9s ease-out both;
+}
+
+.col-animate {
   transform-origin: bottom center;
-  animation: grow-y 0.9s ease-out both;
+  animation: grow-y 0.8s ease-out both;
+}
+
+/* Rolagem horizontal suave da tabela no celular */
+.table-scroll {
+  -webkit-overflow-scrolling: touch;
 }
 
 /* Respeita quem prefere menos movimento */
