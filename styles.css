@@ -95,6 +95,35 @@ body {
   -webkit-overflow-scrolling: touch;
 }
 
+/* Responsividade reforçada em CSS (não depende só do Tailwind) */
+img,
+svg {
+  max-width: 100%;
+}
+
+/* Abaixo de 1024px: menu lateral some */
+@media (max-width: 1023px) {
+  .sidebar-brand {
+    display: none;
+  }
+}
+
+/* A partir de 1024px: menu lateral fixo, barras mobile ocultas */
+@media (min-width: 1024px) {
+  .sidebar-brand {
+    display: flex;
+  }
+
+  .mobile-top,
+  .mobile-bottom {
+    display: none;
+  }
+
+  main {
+    margin-left: 16rem;
+  }
+}
+
 /* Respeita quem prefere menos movimento */
 @media (prefers-reduced-motion: reduce) {
   *,
